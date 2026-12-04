@@ -397,3 +397,14 @@ function subscribeRealtime(){
 supabase?.auth.onAuthStateChange((_event,session)=>{if(session?.user&&!state.user){setTimeout(loadGame,0);}else if(!session){state.user=null;showAuth();}});
 if(!configured){showAuth();setAuthMessage("Настрой Supabase: открой app.js и вставь Project URL и anon public key.");}
 else{supabase.auth.getSession().then(({data})=>{if(data.session)loadGame();else showAuth();});}
+setInterval(async () => {
+  if (!state.user) return;
+  await Promise.all([loadMarket(), loadChats(), refreshProfile()]);
+  if (state.activeChat) {
+    const { data } = await supabase.from("messages").select("*").eq("conversation_id", state.activeChat).order("created_at", { ascending: true });
+    if (data) {
+      const list = $("#messageList");
+      data.forEach(m => { if (!list.querySelector(`[data-message-id="${m.id}"]`)) appendMessage(m); });
+    }
+  }
+}, 4000);

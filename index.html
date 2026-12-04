@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b25">
+  <title>Перекуп: Смартфоны</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">P</span><span>перекуп<span class="brand-light">.смартфоны</span></span></a>
+    <div id="userbar" class="userbar"></div>
+  </div>
+
+  <main class="shell">
+    <section id="authView" class="auth-wrap">
+      <div class="auth-card">
+        <div class="eyebrow">ИГРОВОЙ МАРКЕТПЛЕЙС</div>
+        <h1>Начни свой бизнес<br>на смартфонах</h1>
+        <p class="muted">Покупай, проверяй, ремонтируй и продавай телефоны другим игрокам.</p>
+        <div class="auth-tabs">
+          <button class="tab active" data-auth-tab="login">Войти</button>
+          <button class="tab" data-auth-tab="signup">Регистрация</button>
+        </div>
+        <form id="authForm">
+          <label id="nameLabel" class="hidden">Имя игрока<input id="username" maxlength="24" placeholder="Например, coldex"></label>
+          <label>Электронная почта<input id="email" type="email" required placeholder="you@example.com"></label>
+          <label>Пароль<input id="password" type="password" minlength="6" required placeholder="Минимум 6 символов"></label>
+          <button class="primary wide" id="authSubmit">Войти</button>
+        </form>
+        <p id="authMessage" class="message"></p>
+        <p class="tiny muted">Нужен свой аккаунт Supabase. Данные игры сохраняются онлайн.</p>
+      </div>
+      <div class="auth-side">
+        <div class="phone-art">📱</div>
+        <h2>Твой первый капитал — 15 000 ₴</h2>
+        <p>Найди выгодное объявление, проверь аккумулятор и заработай на перепродаже.</p>
+        <div class="mini-stats"><span>Общий рынок</span><span>Живые чаты</span><span>Ремонт</span></div>
+      </div>
+    </section>
+
+    <section id="gameView" class="hidden">
+      <div class="welcome-row">
+        <div><div class="eyebrow">ТВОЙ БИЗНЕС</div><h1 id="welcomeTitle">Привет!</h1><p class="muted">Покупай с умом. Проверяй каждый смартфон.</p></div>
+        <div class="balance-card"><span>ТВОЙ БАЛАНС</span><strong id="balance">15 000 ₴</strong><small id="rep">Репутация: 0/100</small></div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="market">Маркет</button>
+        <button class="nav-btn" data-view="shelf">Моя полка</button>
+        <button class="nav-btn" data-view="chats">Сообщения <b id="chatCount"></b></button>
+        <button class="nav-btn" data-view="profile">Профиль</button>
+      </nav>
+
+      <section id="marketView" class="page">
+        <div class="section-head"><div><h2>Свежие объявления</h2><p class="muted">Покупай у игроков или у продавцов рынка</p></div><button class="secondary" id="refreshMarket">Обновить</button></div>
+        <div class="filters"><input id="searchMarket" placeholder="Поиск модели..."><select id="brandFilter"><option value="">Все бренды</option><option>Apple</option><option>Samsung</option><option>Xiaomi</option><option>Google</option><option>Other</option></select></div>
+        <div id="marketList" class="listing-grid"></div>
+      </section>
+
+      <section id="shelfView" class="page hidden">
+        <div class="section-head"><div><h2>Моя полка</h2><p class="muted">Телефоны, которыми ты сейчас владеешь</p></div><span id="shelfCount" class="pill">0 / 4</span></div>
+        <div id="shelfList" class="phone-grid"></div>
+      </section>
+
+      <section id="chatsView" class="page hidden">
+        <div class="section-head"><div><h2>Сообщения</h2><p class="muted">Общайся с другими игроками прямо в игре</p></div></div>
+        <div class="chat-layout"><aside id="chatList" class="chat-list"></aside><div class="chat-panel"><div id="chatHeader" class="chat-header">Выбери диалог</div><div id="messageList" class="message-list"><div class="empty">Здесь появятся сообщения</div></div><form id="sendMessageForm" class="send-form"><input id="messageInput" maxlength="1000" placeholder="Напиши сообщение..." disabled><button class="primary" disabled id="sendMessageBtn">Отправить</button></form></div></div>
+      </section>
+
+      <section id="profileView" class="page hidden">
+        <div class="section-head"><div><h2>Профиль игрока</h2><p class="muted">Твоя статистика и инвентарь</p></div></div>
+        <div class="profile-card"><div class="avatar" id="avatar">P</div><div><h3 id="profileName">Игрок</h3><p id="profileEmail" class="muted"></p><p id="profileStats"></p></div></div>
+        <div class="section-head"><div><h2>Телефоны на полке</h2><p class="muted">Твой текущий инвентарь виден здесь</p></div><button class="secondary" data-goto="shelf">Открыть полку</button></div>
+        <div id="profileShelf" class="phone-grid"></div>
+      </section>
+    </section>
+    <div id="toast" class="toast"></div>
+  </main>
+
+  <dialog id="phoneDialog" class="modal"><div id="phoneDialogContent"></div><button class="modal-close" data-close="phoneDialog">✕</button></dialog>
+  <dialog id="repairDialog" class="modal"><div id="repairContent"></div><button class="modal-close" data-close="repairDialog">✕</button></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
